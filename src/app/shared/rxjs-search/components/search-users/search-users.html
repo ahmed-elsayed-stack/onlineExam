@@ -1,0 +1,12 @@
+<h2>Search Users</h2>
+
+<input type="text" [formControl]="searchControl" placeholder="Search..." />
+
+<ul>
+  <li *ngFor="let user of users">{{ user }}</li>
+</ul>
+
+<br><br>
+
+<!-- Throttle Click Example -->
+<button id="loadBtn" (click)="setupButtonThrottle()">Load More (Throttle)</button>
