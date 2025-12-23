@@ -1,0 +1,25 @@
+<section>
+  <h4 class="d-inline-flex align-items-center  bg-primary text-white px-3 py-3 rounded mt-5 fw-semibold w-100">
+    <i class="fa-solid fa-graduation-cap"></i>
+    Diplomas
+  </h4>
+
+  <div class="row  mt-1">
+    @for (sub of subjectsList(); track $index) {
+      <div class="col-4 d-flex justify-content-center">
+
+        <div class="d-flex flex-column align-items-center w-100">
+          <img [src]="sub.icon" class="w-100 rounded" alt="">
+
+          <h4 class="nameSub text-light text-center p-2 mt-2 w-100  rounded">
+            {{sub.name}}
+          </h4>
+        </div>
+
+      </div>
+    }
+  </div>
+</section>
+
+
+

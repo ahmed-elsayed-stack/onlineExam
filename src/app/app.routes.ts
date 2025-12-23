@@ -5,13 +5,53 @@ import { BlankLayout } from './layouts/blank-layout/blank-layout';
 import { Notfound } from './features/pages/notfound/notfound';
 import { AUTH_ROUTES } from './features/auth/authRouter';
 import { SearchUsers } from './shared/rxjs-search/components/search-users/search-users';
-
+import { Home } from './features/pages/home/home';
+import { Exams } from './features/pages/exams/exams';
+import { ChangePassword } from './features/pages/change-password/change-password';
+import { MyProfile } from './features/pages/my-profile/my-profile';
 
 export const routes: Routes = [
-  ...AUTH_ROUTES,       // دمج كل مسارات الـ auth بشكل صحيح
-  { path: 'blank', component: BlankLayout },
+  // 1. المسارات العامة
   { path: 'search-users', component: SearchUsers },
-  { path: '**', component: Notfound }   // صفحة 404 لأي مسار غير موجود
+
+  // 2. المسارات الرئيسية (BlankLayout أولاً)
+ {
+  path: '',
+  component: BlankLayout,
+  children: [
+    {
+      path:'',  component: Home
+    }
+    ,
+    {
+      path: 'home',
+      component: Home,
+
+    },
+    {
+      path: 'exams',
+      component: Exams,
+
+    },
+    {
+      path: 'changePassword',
+      component: ChangePassword,
+
+    },
+    {
+      path: 'myProfile',
+      component: MyProfile,
+
+    }
+  ]
+}
+,
+
+  // 3. مسارات المصادقة (بعد BlankLayout)
+  ...AUTH_ROUTES,  // ← تأتي بعد المسار الفارغ
+
+  // 4. صفحة 404
+  { path: '**', component: Notfound }
 ];
 
 @NgModule({

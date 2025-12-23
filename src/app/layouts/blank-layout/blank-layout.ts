@@ -1,11 +1,16 @@
 import { Component } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+
+
+
 
 @Component({
   selector: 'app-blank-layout',
-  imports: [],
-  templateUrl: './blank-layout.html',
-  styleUrl: './blank-layout.scss',
+  standalone: true,
+  imports: [RouterOutlet , RouterLink , RouterLinkActive],
+  templateUrl: './blank-layout.html'
 })
 export class BlankLayout {
+
 
 }

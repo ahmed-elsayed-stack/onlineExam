@@ -1,3 +1,3 @@
 export const environment = {
-  baseUrl: 'https://exam.elevateegy.com/'
+  baseUrl: 'https://exam.elevateegy.com'
 }

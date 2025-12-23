@@ -13,7 +13,7 @@ export class Authentication  implements authApi{
 
   _HttpClient = inject(HttpClient);
   _AuthApiAdaptor = inject(AuthApiAdaptor);
-   userData:any = null;
+
 
    login(data: any): Observable<any> {
       return this._HttpClient.post(AuthEndPoint.LOGIN , data).pipe(map(res=> this._AuthApiAdaptor.adapt(res))
@@ -39,6 +39,9 @@ export class Authentication  implements authApi{
    editProfile(data: any): Observable<any> {
       return this._HttpClient.put(AuthEndPoint.EDITPROFILE , data)
   }
+   getProfileData(): Observable<any> {
+      return this._HttpClient.get(AuthEndPoint.getProfileData )
+  }
    changePassword(data: any): Observable<any> {
       return this._HttpClient.patch(AuthEndPoint.CHANGEpASSWORD , data)
   }
@@ -49,11 +52,6 @@ export class Authentication  implements authApi{
       return this._HttpClient.get(AuthEndPoint.LOGOUT )
   }
 
-     saveUserData():void{
-        if(localStorage.getItem('userToken') !== null){
-          this.userData = jwtDecode(localStorage.getItem('userToken')!)
-          console.log('user data:' ,this.userData)
-        }
-     }
+
 
 }

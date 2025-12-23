@@ -1,0 +1,27 @@
+<div class="d-flex flex-column  justify-content-between mt-4 " style="height: 88vh;">
+
+  <div>
+   <a class="d-flex align-items-center text-decoration-none text-secondary p-2"
+   routerLink="/myProfile"
+   routerLinkActive="text-primary">
+  <i class="fa-regular fa-circle-user"></i> Profile
+</a>
+
+<a class="d-flex align-items-center text-decoration-none text-secondary p-2"
+   routerLink="/changePassword"
+   routerLinkActive="text-primary">
+  <i class="fa-solid fa-lock"></i> change password
+</a>
+
+
+
+  </div>
+
+  <div>
+    <button (click)="logOut()" class="btn btn-outline-danger"> <i class="fa-solid fa-arrow-right-from-bracket"></i>
+      logout
+    </button>
+  </div>
+
+
+</div>
