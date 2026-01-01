@@ -19,6 +19,7 @@ export class ChangePassword {
   private _authentication = inject(Authentication);
   private _FormBuilder = inject(FormBuilder);
   private _Router = inject(Router);
+  isLoading:boolean  = false
 
   changepasswordForm: FormGroup = this._FormBuilder.group({
     oldPassword: [null, [Validators.required, Validators.pattern(/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/)]],
@@ -38,15 +39,23 @@ export class ChangePassword {
   }
 
   changeMyPassword(){
-    this._authentication.changePassword(this.changepasswordForm.value).subscribe({
+  if(this.changepasswordForm.valid){
+    this.isLoading = true
+      this._authentication.changePassword(this.changepasswordForm.value).subscribe({
       next:(res)=>{
+        this.isLoading = false
         if(res.message === "success"){
           setTimeout(() => {
           this._Router.navigate(['/login'])
           }, 2000);
         }
         console.log(res)
+      } ,
+      error:(err)=>{
+        this.isLoading = false
+        console.log(err)
       }
     })
+  }
   }
 }

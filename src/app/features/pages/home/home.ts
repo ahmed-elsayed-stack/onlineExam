@@ -1,11 +1,12 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { Subjects } from '../../../core/services/subjects';
 import { Isubjects } from '../../../core/interfaces/isubjects';
+import { RouterLink } from '@angular/router';
 
 
 @Component({
   selector: 'app-home',
-  imports: [],
+  imports: [ RouterLink],
   standalone: true,
   templateUrl: './home.html',
   styleUrl: './home.scss',

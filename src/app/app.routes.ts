@@ -9,6 +9,7 @@ import { Home } from './features/pages/home/home';
 import { Exams } from './features/pages/exams/exams';
 import { ChangePassword } from './features/pages/change-password/change-password';
 import { MyProfile } from './features/pages/my-profile/my-profile';
+import { Questions } from './features/pages/questions/questions';
 
 export const routes: Routes = [
   // 1. المسارات العامة
@@ -29,8 +30,13 @@ export const routes: Routes = [
 
     },
     {
-      path: 'exams',
+      path: 'exams/:id',
       component: Exams,
+
+    },
+     {
+      path: 'questions',
+      component: Questions,
 
     },
     {

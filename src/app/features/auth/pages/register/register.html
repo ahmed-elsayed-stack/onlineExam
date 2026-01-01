@@ -96,7 +96,15 @@
     </div>
 
     <!-- Submit Button -->
-    <app-form-button label="Create Account" [disabled]="registerForm.invalid"></app-form-button>
+  <app-form-button class="w-100"
+    label="register"
+    loadingLabel="Logging in..."
+    [disabled]="registerForm.invalid"
+    [isLoading]="isLoading"
+    type="submit"
+  >
+
+  </app-form-button>
 
     <!-- Login link -->
     <p class="text-secondary text-center">

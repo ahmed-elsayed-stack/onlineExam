@@ -10,7 +10,7 @@ import { Subscription } from 'rxjs'; // أضف استيراد Subscription
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, NgClass, RouterLink, FormButtonComponent, InputErrorComponent],
+  imports: [ReactiveFormsModule, NgClass, RouterLink, FormButtonComponent, InputErrorComponent ],
   templateUrl: './login.html',
   standalone: true,
   styleUrl: './login.scss',
@@ -21,6 +21,7 @@ export class Login implements OnDestroy { // أضف implements OnDestroy
   private _Authentication = inject(Authentication);
   private _Router = inject(Router);
   private _auth = inject(Auth);
+  isLoading:boolean = false;
 
   // أضف متغير لتخزين الاشتراك
   private loginSubscription: Subscription | null = null;
@@ -32,15 +33,18 @@ export class Login implements OnDestroy { // أضف implements OnDestroy
 
   loginSubmit() {
     if (this.loginForm.valid) {
+      this.isLoading = true;
       // إلغاء الاشتراك السابق إذا كان موجوداً
       if (this.loginSubscription) {
         this.loginSubscription.unsubscribe();
       }
 
+
       // حفظ المرجع الجديد للاشتراك
       this.loginSubscription = this._Authentication.login(this.loginForm.value).subscribe({
         next: (res) => {
           console.log(res);
+           this.isLoading = false
 
           if (res.message == "success") {
 
@@ -57,11 +61,14 @@ export class Login implements OnDestroy { // أضف implements OnDestroy
   // أو إذا كان لديك مسار محدد للـ AuthLayout:
   // this._Router.navigate(['/auth']);
 }, 2000);
+
           }
         },
         error: (err) => {
+           this.isLoading = false
           console.error('Login error:', err);
           // يمكنك إضافة معالجة الأخطاء هنا
+
         }
       });
     } else {
