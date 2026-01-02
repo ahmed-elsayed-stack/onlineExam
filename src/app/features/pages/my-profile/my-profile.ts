@@ -7,13 +7,14 @@ import { InputErrorComponent } from '../../auth/components/input-error/input-err
 import { Router } from '@angular/router';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import Swal from 'sweetalert2';
+import { FormButtonComponent } from "../../auth/components/form-button/form-button";
 
 
 
 
 @Component({
   selector: 'app-my-profile',
-  imports: [ReactiveFormsModule, NgClass, InputErrorComponent, AccountSetting , SweetAlert2Module],
+  imports: [ReactiveFormsModule, NgClass, InputErrorComponent, AccountSetting, SweetAlert2Module, FormButtonComponent],
   templateUrl: './my-profile.html',
   standalone:true,
   styleUrl: './my-profile.scss',
@@ -23,6 +24,7 @@ export class MyProfile implements OnInit {
   private _authentication = inject(Authentication);
   private _FormBuilder = inject(FormBuilder);
   private _Router = inject(Router);
+   isLoading: boolean = false;
 
 
     dataForm = {
@@ -45,6 +47,7 @@ export class MyProfile implements OnInit {
 saveChanges() {
   this._authentication.editProfile(this.myAccountForm.value).subscribe({
     next: (res) => {
+      this.isLoading = true
       if (res.message === "success") {
         console.log(res.user)
         this.dataForm = res.user;
@@ -56,7 +59,11 @@ saveChanges() {
         }, 2000);
       }
     },
-    error: (err) => console.log(err)
+    error: (err)=>{
+      this.isLoading = true
+       console.log(err)
+    }
+
   });
 }
 

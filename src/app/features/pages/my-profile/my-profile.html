@@ -85,7 +85,16 @@
     <div class="d-flex justify-content-around align-items-center">
       <span (click)="removeMyAccount()" class="text-danger small cr">Delete My Account</span>
 
-      <button type="submit" class="btn btn-primary w-50">save Changes</button>
+         <!-- Submit Button -->
+  <app-form-button class="w-75"
+    label="changePassword"
+    loadingLabel="Logging in..."
+
+    [isLoading]="isLoading"
+    type="submit"
+  >
+
+  </app-form-button>
     </div>
 
 

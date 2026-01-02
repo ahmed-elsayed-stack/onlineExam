@@ -32,5 +32,8 @@ export const appConfig: ApplicationConfig = {
     ),
     provideAnimations(),
     { provide: ErrorHandler, useClass:ErrorHandler } // ErrorHandler مضبوط
+    ,
+    
   ]
+
 };

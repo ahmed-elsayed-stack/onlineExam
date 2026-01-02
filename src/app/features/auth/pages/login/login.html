@@ -32,8 +32,23 @@
       </a>
     </div>
 
-    <!-- Submit Button -->
-    <app-form-button label="Login" [disabled]="loginForm.invalid"></app-form-button>
+
+     <!-- Submit Button -->
+
+
+  <app-form-button class="w-100"
+    label="Login"
+    loadingLabel="Logging in..."
+    [disabled]="loginForm.invalid"
+    [isLoading]="isLoading"
+    type="submit"
+  >
+
+  </app-form-button>
+
+
+
+
 
     <!-- Register link -->
     <p class="text-secondary text-center">
@@ -42,4 +57,7 @@
     </p>
 
   </form>
+
+
+
 </section>
